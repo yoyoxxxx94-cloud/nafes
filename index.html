@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>نافس - العمل رقم 56</title>
+<title>نافس - العمل رقم 59</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1b6e2a">
 <meta name="mobile-web-app-capable" content="yes">
@@ -64,7 +64,7 @@ hr{border:0;border-top:3px solid #3fa76f;margin:8px 4px 4px}
 
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{padding:4px;touch-action:manipulation}
-main{height:100%;height:calc(100dvh - 8px);display:flex;flex-direction:column;gap:5px}
+main{height:100%;height:calc(100dvh - 8px);height:calc(min(100dvh,var(--room,100dvh)) - 8px);display:flex;flex-direction:column;gap:5px}
 header{padding:4px 10px;border-radius:10px;font-size:14px}
 header span{font-size:12px;padding:1px 8px}
 .nums{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
@@ -406,9 +406,9 @@ header #clock.idle{opacity:.55}
 #frame{position:relative;overflow:hidden;flex-shrink:0;border-radius:6px}
 .sheet{position:absolute;top:0;left:0;width:390px;height:720px;transform-origin:0 0;direction:rtl;text-align:right;color:#143d2b;font-family:cBody,Tahoma,serif;font-weight:normal;line-height:normal}
 .sheet>svg,.sheet .c svg{display:block}
-#cbar{display:flex;gap:8px;width:100%;max-width:390px;flex-shrink:0}
-#cbar button{flex:1;height:40px;border:2px solid #fff;border-radius:11px;background:#fff;color:#143d2b;font:bold 15px Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
-#cbar #cset{flex:0 0 64px;font-size:19px}
+
+
+
 .sheet .again{border:0;cursor:pointer}
 
 #zoom{display:none;position:fixed;inset:0;z-index:80;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px}
@@ -433,7 +433,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #gbox input{flex:none;width:100%;height:34px;border:2px solid #cfe3d7;border-radius:9px;padding:0 8px;font:15px Tahoma,sans-serif;direction:rtl}
 #nogift{font-size:12.5px;color:#555;white-space:nowrap}
 #gbox small{font-size:12px;color:#1b6e2a;white-space:nowrap}
-#settings .bar.io button{height:34px;font-size:13px}
+
 #io{display:none;position:fixed;inset:0;z-index:88;background:#000a;align-items:center;justify-content:center;padding:16px}
 #ioBox{width:100%;max-width:340px;background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;text-align:center}
 #ioBox h3{color:#1b6e2a;font-size:18px}
@@ -680,11 +680,11 @@ header #sec .part{color:#ffe58a}
 #pView img{display:block;width:100%;height:auto;margin:0 0 10px;border-radius:6px}
 #pView.wide img{width:100%}
 #parents .acts{display:flex;gap:8px;flex-shrink:0}
-#cbar{flex-wrap:wrap}
-#cbar #csend{flex:0 0 100%;background:#1b6e2a;color:#fff;font-size:16px}
-#cbar #csend:disabled{cursor:default}
-#cbar #csend.csDone{background:#e7f6ec;border-color:#1b6e2a;color:#1b6e2a}
-#cbar #csend.csWait{background:#fff6d8;border-color:#a87400;color:#6b4a00}
+
+
+
+
+
 
 /* ===== update 29 ===== */
 #navrow{display:flex;gap:4px;flex-shrink:0;margin-top:auto;align-items:center;direction:rtl}
@@ -705,11 +705,11 @@ html.ios #reader{padding-bottom:18px}
 #gateBox .two b{display:block;font-size:34px}
 #gateBox button.go{background:#1b6e2a;color:#fff;font-size:20px;padding:12px}
 #gateBox button.redo{border-color:#b4232c;color:#b4232c}
-#cbar .brk{flex:0 0 100%;height:0;margin-top:-8px}
-#cbar #csend{flex:1 1 56%}
-#cbar #cexport{flex:1 1 34%}
-#cbar #cagain,#cbar #cpast{font-size:14px}
-#cbar #cset{flex:0 0 54px}
+
+
+
+
+
 #ioText{white-space:pre-line}
 #icons button:disabled{opacity:.25;filter:grayscale(1);cursor:default}
 #settings .locked{opacity:.55}
@@ -757,18 +757,44 @@ html.ios #reader{padding-bottom:18px}
 #teach #tFresh:disabled{opacity:.6;cursor:default}
 #teach .when{text-align:center;font-size:12px;font-weight:bold;color:#5d7266;margin-top:4px}
 #spin{z-index:95}
+.quad{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:11px 9px;padding:2px 2px 6px}
+#cbar.quad{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) 38px;width:100%;max-width:390px;flex-shrink:0}
+.quad .qk{display:flex;align-items:center;justify-content:flex-start;gap:4px;min-width:0;height:48px;margin:0;padding:0 4px;border:3px solid #fff;border-radius:15px;outline:2px solid var(--b);background:linear-gradient(var(--a),var(--b));box-shadow:0 4px 0 var(--b),0 6px 9px #0003;color:#fff;font:bold 12.5px/1.25 Tahoma,sans-serif;white-space:nowrap;cursor:pointer}
+#settings .quad .qk{height:44px}
+.quad .qk i{flex:0 0 31px;height:31px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px}
+.quad .qk span{flex:1;min-width:0;text-align:center;overflow:hidden;white-space:normal}
+.quad .qk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--b)}
+.quad .qg{--a:#2f9e4f;--b:#14612b}.quad .qb{--a:#2b8fd0;--b:#155a8c}.quad .qo{--a:#e08a10;--b:#a05900}.quad .qp{--a:#8e55b8;--b:#5a2d82}
+.quad .qk.csWait{--a:#c79200;--b:#7d5a00}
+.quad .qk.csWait span,.quad .qk.csDone span{font-size:11px;white-space:normal}
+#cbar #cset{grid-column:3;grid-row:1/3;width:38px;margin:0;padding:0;border:2px solid #fff;border-radius:13px;background:#fff;font-size:20px;cursor:pointer}
+@media (max-width:340px){.quad .qk{font-size:11.5px}.quad .qk i{flex-basis:27px;height:27px;font-size:15px}}
+#past{z-index:77}
+#past #pexp{background:#155a8c;border-color:#155a8c;color:#fff}
+#teach .tabs button{display:flex;flex-direction:column;align-items:stretch;height:96px;padding:0;border:2.5px solid #1b6e2a;border-radius:12px;background:#fff;line-height:1.2}
+#teach .tabs button b{display:block;flex:0 0 46px;line-height:43px;margin:0;padding:0;font-size:24px;border-bottom:2.5px solid #1b6e2a;border-radius:9px 9px 0 0;background:#fff;color:#143d2b}
+#teach .tabs button span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0 0 9px 9px;background:#fff;color:#8a8a8a}
+#teach .tabs button strong{display:block;margin:0;padding:0;font:bold 21px/1.15 Tahoma,sans-serif;color:inherit}
+#teach .tabs button small{display:block;margin:0;padding:0;font:bold 10.5px/1.25 Tahoma,sans-serif;color:inherit;white-space:nowrap}
+#teach .tabs button.has{background:#fff}
+#teach .tabs button.has span{background:#cdecc9;color:#143d2b}
+#teach .tabs button.sel{background:#1b6e2a;border-width:3.5px}
+#teach .tabs button.sel b{background:#1b6e2a;color:#fff;flex-basis:45px}
+#teach .tabs button.sel span{background:#ffe066;color:#143d2b}
 .options:not(.paper) .opt.old .word{text-decoration:line-through;text-decoration-color:#d32020;text-decoration-thickness:3px;color:#a02020}
 #hint.rep{display:block;flex:0 0 auto;box-sizing:border-box;width:calc(100% - 8px);align-self:center;margin-left:0;margin-right:0;height:auto;min-height:0;max-height:none;overflow:visible;background:#ffe066;border:3px solid #e08a00;border-radius:12px;color:#4a2c00;font:bold 13.5px/1.55 Tahoma,sans-serif;padding:3px;text-align:center}
 #hint.rep b{display:inline;background:#1b8a4a;color:#fff;border-radius:6px;padding:0 7px}
 #hint.rep.shake{animation:rep .5s ease}
 @media (max-height:600px){#hint.rep{font-size:11.5px;line-height:1.35;border-width:2px;padding:1px}}
 @keyframes rep{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+html:not(.ready) body{visibility:hidden}
 </style>
+<script>setTimeout(function(){document.documentElement.classList.add("ready")},4000)</script>
 </head>
 <body>
 
 <main>
-<header><b id="sec">المفردات</b><div class="hbtns"><span id="page"></span><button type="button" id="upd">تحديث 31</button><button type="button" id="gear" aria-label="الإعدادات">⚙️</button></div></header>
+<header><b id="sec">المفردات</b><div class="hbtns"><span id="page"></span><button type="button" id="upd">تحديث 34</button><button type="button" id="gear" aria-label="الإعدادات">⚙️</button></div></header>
 <div class="info" id="info"><button data-i="0">المجال الفرعي</button><button data-i="1">نواتج التعلم</button><button data-i="2">المؤشرات</button></div>
 <div class="tools"><button id="full">📖 النص</button><button id="how" aria-label="كيف أجيب يا أستاذ يحيى؟"><span class="face">🤷‍♂️</span><span>كيف أجيب يا أستاذ يحيى؟</span><i id="howNo">1</i><span class="m ms">👆 الحل الإلكتروني</span><span class="m mp">✏️ الحل الورقي</span></button></div>
 <div class="box">
@@ -791,8 +817,8 @@ html.ios #reader{padding-bottom:18px}
 <div id="sheetInfo" role="dialog" aria-labelledby="infoTitle"><div class="card2"><h3 id="infoTitle"></h3><div id="infoText"></div><button class="solid" id="infoBack">رجوع</button></div></div>
 <div id="reader" role="dialog" aria-label="النص"><div class="bar"><button id="back" class="solid">⬅ رجوع إلى السؤال</button></div><article><h2>حَبَّاتُ البَطَاطِسِ</h2><div id="story"></div></article><div id="rfoot"></div></div>
 <div id="toast" role="status"></div>
-<div id="cert" role="dialog" aria-label="نتيجة الاختبار"><div id="frame"><div id="sheetC" class="sheet"></div></div><div id="cbar"><button type="button" id="csend">📤 أرسل إلى المعلم</button><button type="button" id="cexport">📤 تصدير</button><i class="brk"></i><button type="button" id="cagain">🔁 أعد الاختبار</button><button type="button" id="cpast">📚 اختباراتي</button><button type="button" id="cset" aria-label="الإعدادات">⚙️</button></div></div>
-<div id="settings" role="dialog" aria-label="الإعدادات"><h2 id="bar" aria-label="تقدمك"></h2><div class="form"><div class="row"><h4>نوع الخط</h4><div class="pick" id="target"><button type="button" data-t="font">للبرنامج</button><button type="button" data-t="cfont">للشهادة</button></div></div><div class="pick" id="fonts"></div><div class="row"><h4>حجم الخط</h4><div class="pick" id="sizes"></div></div><label><button type="button" id="who">👦</button><input data-k="name" type="text" maxlength="40" placeholder="الطالب، ابني…" autocomplete="off"></label><label id="clsRow"><span>الصف الثالث</span><input id="cls" data-k="cls" type="text" inputmode="numeric" maxlength="2" placeholder="١" autocomplete="off"></label><label><span>اسم المدرسة</span><input data-k="school" type="text" maxlength="40" placeholder="" autocomplete="off"></label><div id="certs"><div id="icons"></div><div id="chosen"><div id="chosenIn"><button type="button" id="mini" aria-label="تكبير المعاينة"><div id="sheetM" class="sheet"></div></button><div id="gbox"><b id="gname"></b><div id="ghead">👨‍👦 حافز ولي الأمر</div><input id="gift" type="text" maxlength="40" placeholder="مثل: تذكرة ألعاب مائية" autocomplete="off"><div id="pay"><button type="button" data-v="0.5">نصف ريال</button><button type="button" data-v="1">ريال</button></div><span id="each">لكل إجابة صحيحة</span><span id="nogift">صفحة تشجيع بلا حافز</span><span id="styleNo"></span><small>🔍 المس الشهادة لتكبيرها</small></div></div></div></div></div><div class="bar io"><button type="button" id="export">📤 تصدير</button></div><div class="bar"><button type="button" id="setBack">➡ رجوع</button><button type="button" class="solid" id="begin">▶ ابدأ الاختبار</button><button type="button" id="wipe">🗑️ مسح الاختبار</button></div></div>
+<div id="cert" role="dialog" aria-label="نتيجة الاختبار"><div id="frame"><div id="sheetC" class="sheet"></div></div><div id="cbar" class="quad"><button type="button" id="csend" class="qk qg"><i>📨</i><span>أرسل إلى المعلم</span></button><button type="button" id="cexport" class="qk qb"><i>📤</i><span>تصدير</span></button><button type="button" id="cagain" class="qk qo"><i>🔁</i><span>أعد الاختبار</span></button><button type="button" id="cpast" class="qk qp"><i>📚</i><span>اختباراتي</span></button><button type="button" id="cset" aria-label="الإعدادات">⚙️</button></div></div>
+<div id="settings" role="dialog" aria-label="الإعدادات"><h2 id="bar" aria-label="تقدمك"></h2><div class="form"><div class="row"><h4>نوع الخط</h4><div class="pick" id="target"><button type="button" data-t="font">للبرنامج</button><button type="button" data-t="cfont">للشهادة</button></div></div><div class="pick" id="fonts"></div><div class="row"><h4>حجم الخط</h4><div class="pick" id="sizes"></div></div><label><button type="button" id="who">👦</button><input data-k="name" type="text" maxlength="40" placeholder="الطالب، ابني…" autocomplete="off"></label><label id="clsRow"><span>الصف الثالث</span><input id="cls" data-k="cls" type="text" inputmode="numeric" maxlength="2" placeholder="١" autocomplete="off"></label><label><span>اسم المدرسة</span><input data-k="school" type="text" maxlength="40" placeholder="" autocomplete="off"></label><div id="certs"><div id="icons"></div><div id="chosen"><div id="chosenIn"><button type="button" id="mini" aria-label="تكبير المعاينة"><div id="sheetM" class="sheet"></div></button><div id="gbox"><b id="gname"></b><div id="ghead">👨‍👦 حافز ولي الأمر</div><input id="gift" type="text" maxlength="40" placeholder="مثل: تذكرة ألعاب مائية" autocomplete="off"><div id="pay"><button type="button" data-v="0.5">نصف ريال</button><button type="button" data-v="1">ريال</button></div><span id="each">لكل إجابة صحيحة</span><span id="nogift">صفحة تشجيع بلا حافز</span><span id="styleNo"></span><small>🔍 المس الشهادة لتكبيرها</small></div></div></div></div></div><div class="quad" id="squad"><button type="button" id="ssend" class="qk qg"><i>📨</i><span>أرسل إلى المعلم</span></button><button type="button" id="export" class="qk qb"><i>📤</i><span>تصدير</span></button><button type="button" id="sagain" class="qk qo"><i>🔁</i><span>أعد الاختبار</span></button><button type="button" id="spast" class="qk qp"><i>📚</i><span>اختباراتي</span></button></div><div class="bar"><button type="button" id="setBack">➡ رجوع</button><button type="button" class="solid" id="begin">▶ ابدأ الاختبار</button><button type="button" id="wipe">🗑️ مسح الاختبار</button></div></div>
 <div id="zoom" role="dialog" aria-label="معاينة الشهادة"><div id="zframe"><div id="sheetZ" class="sheet"></div></div><div id="zbar"><div id="zstyles"><button type="button" data-k="0">الأسلوب 1</button><button type="button" data-k="1">الأسلوب 2</button><button type="button" data-k="2">الأسلوب 3</button></div><div><button type="button" id="zclose">✖ إغلاق المعاينة</button><button type="button" id="zhome">🏠 الصفحة الرئيسية</button></div></div></div>
 <div id="io" role="dialog" aria-label="التصدير والاستيراد"><div id="ioBox"><h3 id="ioTitle"></h3><p id="ioText"></p><div id="ioButtons"></div></div></div>
 <div id="teach" role="dialog" aria-label="صفحة المعلم"></div><div id="parents" role="dialog" aria-label="معاينة ورقة أولياء الأمور"></div><div id="key" role="dialog" aria-label="خاص بالأستاذ"><div id="kbox"></div></div>
@@ -1871,7 +1897,7 @@ if(window.FontFace)[["fUthman","uthman","100%"],["fJazeera","jazeera","94%"],["f
 });
 const ART26={"bg": "<svg viewBox=\"0 0 390 720\" width=\"390\" height=\"720\"><defs><linearGradient id=\"cf-g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8a6212\"/><stop offset=\".35\" stop-color=\"#f6dc8a\"/><stop offset=\".6\" stop-color=\"#b8860b\"/><stop offset=\"1\" stop-color=\"#f1d476\"/></linearGradient><radialGradient id=\"cf-p\" cx=\".5\" cy=\".42\" r=\".75\"><stop offset=\"0\" stop-color=\"#fffef8\"/><stop offset=\"1\" stop-color=\"#f6ecd0\"/></radialGradient><pattern id=\"cf-t\" width=\"44\" height=\"44\" patternUnits=\"userSpaceOnUse\"><polygon points=\"37.0,22.0 32.5,26.4 32.6,32.6 26.4,32.5 22.0,37.0 17.6,32.5 11.4,32.6 11.5,26.4 7.0,22.0 11.5,17.6 11.4,11.4 17.6,11.5 22.0,7.0 26.4,11.5 32.6,11.4 32.5,17.6\" fill=\"none\" stroke=\"#c9a23c\" stroke-width=\"0.7\"/><polygon points=\"6.0,0.0 4.2,1.7 4.2,4.2 1.7,4.2 0.0,6.0 -1.7,4.2 -4.2,4.2 -4.2,1.7 -6.0,0.0 -4.2,-1.7 -4.2,-4.2 -1.7,-4.2 -0.0,-6.0 1.7,-4.2 4.2,-4.2 4.2,-1.7\" fill=\"none\" stroke=\"#c9a23c\" stroke-width=\"0.6\"/><polygon points=\"50.0,44.0 48.2,45.7 48.2,48.2 45.7,48.2 44.0,50.0 42.3,48.2 39.8,48.2 39.8,45.7 38.0,44.0 39.8,42.3 39.8,39.8 42.3,39.8 44.0,38.0 45.7,39.8 48.2,39.8 48.2,42.3\" fill=\"none\" stroke=\"#c9a23c\" stroke-width=\"0.6\"/><polygon points=\"50.0,0.0 48.2,1.7 48.2,4.2 45.7,4.2 44.0,6.0 42.3,4.2 39.8,4.2 39.8,1.7 38.0,0.0 39.8,-1.7 39.8,-4.2 42.3,-4.2 44.0,-6.0 45.7,-4.2 48.2,-4.2 48.2,-1.7\" fill=\"none\" stroke=\"#c9a23c\" stroke-width=\"0.6\"/><polygon points=\"6.0,44.0 4.2,45.7 4.2,48.2 1.7,48.2 0.0,50.0 -1.7,48.2 -4.2,48.2 -4.2,45.7 -6.0,44.0 -4.2,42.3 -4.2,39.8 -1.7,39.8 -0.0,38.0 1.7,39.8 4.2,39.8 4.2,42.3\" fill=\"none\" stroke=\"#c9a23c\" stroke-width=\"0.6\"/></pattern></defs><rect width=\"390\" height=\"720\" fill=\"#0f5a3c\"/><g opacity=\".35\"><polygon points=\"9.0,9.0 6.3,11.6 6.4,15.4 2.6,15.3 0.0,18.0 -2.6,15.3 -6.4,15.4 -6.3,11.6 -9.0,9.0 -6.3,6.4 -6.4,2.6 -2.6,2.7 -0.0,0.0 2.6,2.7 6.4,2.6 6.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"9.0,711.0 6.3,713.6 6.4,717.4 2.6,717.3 0.0,720.0 -2.6,717.3 -6.4,717.4 -6.3,713.6 -9.0,711.0 -6.3,708.4 -6.4,704.6 -2.6,704.7 -0.0,702.0 2.6,704.7 6.4,704.6 6.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"35.0,9.0 32.3,11.6 32.4,15.4 28.6,15.3 26.0,18.0 23.4,15.3 19.6,15.4 19.7,11.6 17.0,9.0 19.7,6.4 19.6,2.6 23.4,2.7 26.0,0.0 28.6,2.7 32.4,2.6 32.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"35.0,711.0 32.3,713.6 32.4,717.4 28.6,717.3 26.0,720.0 23.4,717.3 19.6,717.4 19.7,713.6 17.0,711.0 19.7,708.4 19.6,704.6 23.4,704.7 26.0,702.0 28.6,704.7 32.4,704.6 32.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"61.0,9.0 58.3,11.6 58.4,15.4 54.6,15.3 52.0,18.0 49.4,15.3 45.6,15.4 45.7,11.6 43.0,9.0 45.7,6.4 45.6,2.6 49.4,2.7 52.0,0.0 54.6,2.7 58.4,2.6 58.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"61.0,711.0 58.3,713.6 58.4,717.4 54.6,717.3 52.0,720.0 49.4,717.3 45.6,717.4 45.7,713.6 43.0,711.0 45.7,708.4 45.6,704.6 49.4,704.7 52.0,702.0 54.6,704.7 58.4,704.6 58.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"87.0,9.0 84.3,11.6 84.4,15.4 80.6,15.3 78.0,18.0 75.4,15.3 71.6,15.4 71.7,11.6 69.0,9.0 71.7,6.4 71.6,2.6 75.4,2.7 78.0,0.0 80.6,2.7 84.4,2.6 84.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"87.0,711.0 84.3,713.6 84.4,717.4 80.6,717.3 78.0,720.0 75.4,717.3 71.6,717.4 71.7,713.6 69.0,711.0 71.7,708.4 71.6,704.6 75.4,704.7 78.0,702.0 80.6,704.7 84.4,704.6 84.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"113.0,9.0 110.3,11.6 110.4,15.4 106.6,15.3 104.0,18.0 101.4,15.3 97.6,15.4 97.7,11.6 95.0,9.0 97.7,6.4 97.6,2.6 101.4,2.7 104.0,0.0 106.6,2.7 110.4,2.6 110.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"113.0,711.0 110.3,713.6 110.4,717.4 106.6,717.3 104.0,720.0 101.4,717.3 97.6,717.4 97.7,713.6 95.0,711.0 97.7,708.4 97.6,704.6 101.4,704.7 104.0,702.0 106.6,704.7 110.4,704.6 110.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"139.0,9.0 136.3,11.6 136.4,15.4 132.6,15.3 130.0,18.0 127.4,15.3 123.6,15.4 123.7,11.6 121.0,9.0 123.7,6.4 123.6,2.6 127.4,2.7 130.0,0.0 132.6,2.7 136.4,2.6 136.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"139.0,711.0 136.3,713.6 136.4,717.4 132.6,717.3 130.0,720.0 127.4,717.3 123.6,717.4 123.7,713.6 121.0,711.0 123.7,708.4 123.6,704.6 127.4,704.7 130.0,702.0 132.6,704.7 136.4,704.6 136.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"165.0,9.0 162.3,11.6 162.4,15.4 158.6,15.3 156.0,18.0 153.4,15.3 149.6,15.4 149.7,11.6 147.0,9.0 149.7,6.4 149.6,2.6 153.4,2.7 156.0,0.0 158.6,2.7 162.4,2.6 162.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"165.0,711.0 162.3,713.6 162.4,717.4 158.6,717.3 156.0,720.0 153.4,717.3 149.6,717.4 149.7,713.6 147.0,711.0 149.7,708.4 149.6,704.6 153.4,704.7 156.0,702.0 158.6,704.7 162.4,704.6 162.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"191.0,9.0 188.3,11.6 188.4,15.4 184.6,15.3 182.0,18.0 179.4,15.3 175.6,15.4 175.7,11.6 173.0,9.0 175.7,6.4 175.6,2.6 179.4,2.7 182.0,0.0 184.6,2.7 188.4,2.6 188.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"191.0,711.0 188.3,713.6 188.4,717.4 184.6,717.3 182.0,720.0 179.4,717.3 175.6,717.4 175.7,713.6 173.0,711.0 175.7,708.4 175.6,704.6 179.4,704.7 182.0,702.0 184.6,704.7 188.4,704.6 188.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"217.0,9.0 214.3,11.6 214.4,15.4 210.6,15.3 208.0,18.0 205.4,15.3 201.6,15.4 201.7,11.6 199.0,9.0 201.7,6.4 201.6,2.6 205.4,2.7 208.0,0.0 210.6,2.7 214.4,2.6 214.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"217.0,711.0 214.3,713.6 214.4,717.4 210.6,717.3 208.0,720.0 205.4,717.3 201.6,717.4 201.7,713.6 199.0,711.0 201.7,708.4 201.6,704.6 205.4,704.7 208.0,702.0 210.6,704.7 214.4,704.6 214.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"243.0,9.0 240.3,11.6 240.4,15.4 236.6,15.3 234.0,18.0 231.4,15.3 227.6,15.4 227.7,11.6 225.0,9.0 227.7,6.4 227.6,2.6 231.4,2.7 234.0,0.0 236.6,2.7 240.4,2.6 240.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"243.0,711.0 240.3,713.6 240.4,717.4 236.6,717.3 234.0,720.0 231.4,717.3 227.6,717.4 227.7,713.6 225.0,711.0 227.7,708.4 227.6,704.6 231.4,704.7 234.0,702.0 236.6,704.7 240.4,704.6 240.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"269.0,9.0 266.3,11.6 266.4,15.4 262.6,15.3 260.0,18.0 257.4,15.3 253.6,15.4 253.7,11.6 251.0,9.0 253.7,6.4 253.6,2.6 257.4,2.7 260.0,0.0 262.6,2.7 266.4,2.6 266.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"269.0,711.0 266.3,713.6 266.4,717.4 262.6,717.3 260.0,720.0 257.4,717.3 253.6,717.4 253.7,713.6 251.0,711.0 253.7,708.4 253.6,704.6 257.4,704.7 260.0,702.0 262.6,704.7 266.4,704.6 266.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"295.0,9.0 292.3,11.6 292.4,15.4 288.6,15.3 286.0,18.0 283.4,15.3 279.6,15.4 279.7,11.6 277.0,9.0 279.7,6.4 279.6,2.6 283.4,2.7 286.0,0.0 288.6,2.7 292.4,2.6 292.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"295.0,711.0 292.3,713.6 292.4,717.4 288.6,717.3 286.0,720.0 283.4,717.3 279.6,717.4 279.7,713.6 277.0,711.0 279.7,708.4 279.6,704.6 283.4,704.7 286.0,702.0 288.6,704.7 292.4,704.6 292.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"321.0,9.0 318.3,11.6 318.4,15.4 314.6,15.3 312.0,18.0 309.4,15.3 305.6,15.4 305.7,11.6 303.0,9.0 305.7,6.4 305.6,2.6 309.4,2.7 312.0,0.0 314.6,2.7 318.4,2.6 318.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"321.0,711.0 318.3,713.6 318.4,717.4 314.6,717.3 312.0,720.0 309.4,717.3 305.6,717.4 305.7,713.6 303.0,711.0 305.7,708.4 305.6,704.6 309.4,704.7 312.0,702.0 314.6,704.7 318.4,704.6 318.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"347.0,9.0 344.3,11.6 344.4,15.4 340.6,15.3 338.0,18.0 335.4,15.3 331.6,15.4 331.7,11.6 329.0,9.0 331.7,6.4 331.6,2.6 335.4,2.7 338.0,0.0 340.6,2.7 344.4,2.6 344.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"347.0,711.0 344.3,713.6 344.4,717.4 340.6,717.3 338.0,720.0 335.4,717.3 331.6,717.4 331.7,713.6 329.0,711.0 331.7,708.4 331.6,704.6 335.4,704.7 338.0,702.0 340.6,704.7 344.4,704.6 344.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"373.0,9.0 370.3,11.6 370.4,15.4 366.6,15.3 364.0,18.0 361.4,15.3 357.6,15.4 357.7,11.6 355.0,9.0 357.7,6.4 357.6,2.6 361.4,2.7 364.0,0.0 366.6,2.7 370.4,2.6 370.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"373.0,711.0 370.3,713.6 370.4,717.4 366.6,717.3 364.0,720.0 361.4,717.3 357.6,717.4 357.7,713.6 355.0,711.0 357.7,708.4 357.6,704.6 361.4,704.7 364.0,702.0 366.6,704.7 370.4,704.6 370.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"399.0,9.0 396.3,11.6 396.4,15.4 392.6,15.3 390.0,18.0 387.4,15.3 383.6,15.4 383.7,11.6 381.0,9.0 383.7,6.4 383.6,2.6 387.4,2.7 390.0,0.0 392.6,2.7 396.4,2.6 396.3,6.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"399.0,711.0 396.3,713.6 396.4,717.4 392.6,717.3 390.0,720.0 387.4,717.3 383.6,717.4 383.7,713.6 381.0,711.0 383.7,708.4 383.6,704.6 387.4,704.7 390.0,702.0 392.6,704.7 396.4,704.6 396.3,708.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,35.0 15.3,37.6 15.4,41.4 11.6,41.3 9.0,44.0 6.4,41.3 2.6,41.4 2.7,37.6 0.0,35.0 2.7,32.4 2.6,28.6 6.4,28.7 9.0,26.0 11.6,28.7 15.4,28.6 15.3,32.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,35.0 387.3,37.6 387.4,41.4 383.6,41.3 381.0,44.0 378.4,41.3 374.6,41.4 374.7,37.6 372.0,35.0 374.7,32.4 374.6,28.6 378.4,28.7 381.0,26.0 383.6,28.7 387.4,28.6 387.3,32.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,61.0 15.3,63.6 15.4,67.4 11.6,67.3 9.0,70.0 6.4,67.3 2.6,67.4 2.7,63.6 0.0,61.0 2.7,58.4 2.6,54.6 6.4,54.7 9.0,52.0 11.6,54.7 15.4,54.6 15.3,58.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,61.0 387.3,63.6 387.4,67.4 383.6,67.3 381.0,70.0 378.4,67.3 374.6,67.4 374.7,63.6 372.0,61.0 374.7,58.4 374.6,54.6 378.4,54.7 381.0,52.0 383.6,54.7 387.4,54.6 387.3,58.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,87.0 15.3,89.6 15.4,93.4 11.6,93.3 9.0,96.0 6.4,93.3 2.6,93.4 2.7,89.6 0.0,87.0 2.7,84.4 2.6,80.6 6.4,80.7 9.0,78.0 11.6,80.7 15.4,80.6 15.3,84.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,87.0 387.3,89.6 387.4,93.4 383.6,93.3 381.0,96.0 378.4,93.3 374.6,93.4 374.7,89.6 372.0,87.0 374.7,84.4 374.6,80.6 378.4,80.7 381.0,78.0 383.6,80.7 387.4,80.6 387.3,84.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,113.0 15.3,115.6 15.4,119.4 11.6,119.3 9.0,122.0 6.4,119.3 2.6,119.4 2.7,115.6 0.0,113.0 2.7,110.4 2.6,106.6 6.4,106.7 9.0,104.0 11.6,106.7 15.4,106.6 15.3,110.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,113.0 387.3,115.6 387.4,119.4 383.6,119.3 381.0,122.0 378.4,119.3 374.6,119.4 374.7,115.6 372.0,113.0 374.7,110.4 374.6,106.6 378.4,106.7 381.0,104.0 383.6,106.7 387.4,106.6 387.3,110.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,139.0 15.3,141.6 15.4,145.4 11.6,145.3 9.0,148.0 6.4,145.3 2.6,145.4 2.7,141.6 0.0,139.0 2.7,136.4 2.6,132.6 6.4,132.7 9.0,130.0 11.6,132.7 15.4,132.6 15.3,136.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,139.0 387.3,141.6 387.4,145.4 383.6,145.3 381.0,148.0 378.4,145.3 374.6,145.4 374.7,141.6 372.0,139.0 374.7,136.4 374.6,132.6 378.4,132.7 381.0,130.0 383.6,132.7 387.4,132.6 387.3,136.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,165.0 15.3,167.6 15.4,171.4 11.6,171.3 9.0,174.0 6.4,171.3 2.6,171.4 2.7,167.6 0.0,165.0 2.7,162.4 2.6,158.6 6.4,158.7 9.0,156.0 11.6,158.7 15.4,158.6 15.3,162.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,165.0 387.3,167.6 387.4,171.4 383.6,171.3 381.0,174.0 378.4,171.3 374.6,171.4 374.7,167.6 372.0,165.0 374.7,162.4 374.6,158.6 378.4,158.7 381.0,156.0 383.6,158.7 387.4,158.6 387.3,162.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,191.0 15.3,193.6 15.4,197.4 11.6,197.3 9.0,200.0 6.4,197.3 2.6,197.4 2.7,193.6 0.0,191.0 2.7,188.4 2.6,184.6 6.4,184.7 9.0,182.0 11.6,184.7 15.4,184.6 15.3,188.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,191.0 387.3,193.6 387.4,197.4 383.6,197.3 381.0,200.0 378.4,197.3 374.6,197.4 374.7,193.6 372.0,191.0 374.7,188.4 374.6,184.6 378.4,184.7 381.0,182.0 383.6,184.7 387.4,184.6 387.3,188.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,217.0 15.3,219.6 15.4,223.4 11.6,223.3 9.0,226.0 6.4,223.3 2.6,223.4 2.7,219.6 0.0,217.0 2.7,214.4 2.6,210.6 6.4,210.7 9.0,208.0 11.6,210.7 15.4,210.6 15.3,214.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,217.0 387.3,219.6 387.4,223.4 383.6,223.3 381.0,226.0 378.4,223.3 374.6,223.4 374.7,219.6 372.0,217.0 374.7,214.4 374.6,210.6 378.4,210.7 381.0,208.0 383.6,210.7 387.4,210.6 387.3,214.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,243.0 15.3,245.6 15.4,249.4 11.6,249.3 9.0,252.0 6.4,249.3 2.6,249.4 2.7,245.6 0.0,243.0 2.7,240.4 2.6,236.6 6.4,236.7 9.0,234.0 11.6,236.7 15.4,236.6 15.3,240.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,243.0 387.3,245.6 387.4,249.4 383.6,249.3 381.0,252.0 378.4,249.3 374.6,249.4 374.7,245.6 372.0,243.0 374.7,240.4 374.6,236.6 378.4,236.7 381.0,234.0 383.6,236.7 387.4,236.6 387.3,240.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,269.0 15.3,271.6 15.4,275.4 11.6,275.3 9.0,278.0 6.4,275.3 2.6,275.4 2.7,271.6 0.0,269.0 2.7,266.4 2.6,262.6 6.4,262.7 9.0,260.0 11.6,262.7 15.4,262.6 15.3,266.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,269.0 387.3,271.6 387.4,275.4 383.6,275.3 381.0,278.0 378.4,275.3 374.6,275.4 374.7,271.6 372.0,269.0 374.7,266.4 374.6,262.6 378.4,262.7 381.0,260.0 383.6,262.7 387.4,262.6 387.3,266.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,295.0 15.3,297.6 15.4,301.4 11.6,301.3 9.0,304.0 6.4,301.3 2.6,301.4 2.7,297.6 0.0,295.0 2.7,292.4 2.6,288.6 6.4,288.7 9.0,286.0 11.6,288.7 15.4,288.6 15.3,292.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,295.0 387.3,297.6 387.4,301.4 383.6,301.3 381.0,304.0 378.4,301.3 374.6,301.4 374.7,297.6 372.0,295.0 374.7,292.4 374.6,288.6 378.4,288.7 381.0,286.0 383.6,288.7 387.4,288.6 387.3,292.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,321.0 15.3,323.6 15.4,327.4 11.6,327.3 9.0,330.0 6.4,327.3 2.6,327.4 2.7,323.6 0.0,321.0 2.7,318.4 2.6,314.6 6.4,314.7 9.0,312.0 11.6,314.7 15.4,314.6 15.3,318.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,321.0 387.3,323.6 387.4,327.4 383.6,327.3 381.0,330.0 378.4,327.3 374.6,327.4 374.7,323.6 372.0,321.0 374.7,318.4 374.6,314.6 378.4,314.7 381.0,312.0 383.6,314.7 387.4,314.6 387.3,318.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,347.0 15.3,349.6 15.4,353.4 11.6,353.3 9.0,356.0 6.4,353.3 2.6,353.4 2.7,349.6 0.0,347.0 2.7,344.4 2.6,340.6 6.4,340.7 9.0,338.0 11.6,340.7 15.4,340.6 15.3,344.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,347.0 387.3,349.6 387.4,353.4 383.6,353.3 381.0,356.0 378.4,353.3 374.6,353.4 374.7,349.6 372.0,347.0 374.7,344.4 374.6,340.6 378.4,340.7 381.0,338.0 383.6,340.7 387.4,340.6 387.3,344.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,373.0 15.3,375.6 15.4,379.4 11.6,379.3 9.0,382.0 6.4,379.3 2.6,379.4 2.7,375.6 0.0,373.0 2.7,370.4 2.6,366.6 6.4,366.7 9.0,364.0 11.6,366.7 15.4,366.6 15.3,370.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,373.0 387.3,375.6 387.4,379.4 383.6,379.3 381.0,382.0 378.4,379.3 374.6,379.4 374.7,375.6 372.0,373.0 374.7,370.4 374.6,366.6 378.4,366.7 381.0,364.0 383.6,366.7 387.4,366.6 387.3,370.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,399.0 15.3,401.6 15.4,405.4 11.6,405.3 9.0,408.0 6.4,405.3 2.6,405.4 2.7,401.6 0.0,399.0 2.7,396.4 2.6,392.6 6.4,392.7 9.0,390.0 11.6,392.7 15.4,392.6 15.3,396.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,399.0 387.3,401.6 387.4,405.4 383.6,405.3 381.0,408.0 378.4,405.3 374.6,405.4 374.7,401.6 372.0,399.0 374.7,396.4 374.6,392.6 378.4,392.7 381.0,390.0 383.6,392.7 387.4,392.6 387.3,396.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,425.0 15.3,427.6 15.4,431.4 11.6,431.3 9.0,434.0 6.4,431.3 2.6,431.4 2.7,427.6 0.0,425.0 2.7,422.4 2.6,418.6 6.4,418.7 9.0,416.0 11.6,418.7 15.4,418.6 15.3,422.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,425.0 387.3,427.6 387.4,431.4 383.6,431.3 381.0,434.0 378.4,431.3 374.6,431.4 374.7,427.6 372.0,425.0 374.7,422.4 374.6,418.6 378.4,418.7 381.0,416.0 383.6,418.7 387.4,418.6 387.3,422.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,451.0 15.3,453.6 15.4,457.4 11.6,457.3 9.0,460.0 6.4,457.3 2.6,457.4 2.7,453.6 0.0,451.0 2.7,448.4 2.6,444.6 6.4,444.7 9.0,442.0 11.6,444.7 15.4,444.6 15.3,448.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,451.0 387.3,453.6 387.4,457.4 383.6,457.3 381.0,460.0 378.4,457.3 374.6,457.4 374.7,453.6 372.0,451.0 374.7,448.4 374.6,444.6 378.4,444.7 381.0,442.0 383.6,444.7 387.4,444.6 387.3,448.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,477.0 15.3,479.6 15.4,483.4 11.6,483.3 9.0,486.0 6.4,483.3 2.6,483.4 2.7,479.6 0.0,477.0 2.7,474.4 2.6,470.6 6.4,470.7 9.0,468.0 11.6,470.7 15.4,470.6 15.3,474.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,477.0 387.3,479.6 387.4,483.4 383.6,483.3 381.0,486.0 378.4,483.3 374.6,483.4 374.7,479.6 372.0,477.0 374.7,474.4 374.6,470.6 378.4,470.7 381.0,468.0 383.6,470.7 387.4,470.6 387.3,474.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,503.0 15.3,505.6 15.4,509.4 11.6,509.3 9.0,512.0 6.4,509.3 2.6,509.4 2.7,505.6 0.0,503.0 2.7,500.4 2.6,496.6 6.4,496.7 9.0,494.0 11.6,496.7 15.4,496.6 15.3,500.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,503.0 387.3,505.6 387.4,509.4 383.6,509.3 381.0,512.0 378.4,509.3 374.6,509.4 374.7,505.6 372.0,503.0 374.7,500.4 374.6,496.6 378.4,496.7 381.0,494.0 383.6,496.7 387.4,496.6 387.3,500.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,529.0 15.3,531.6 15.4,535.4 11.6,535.3 9.0,538.0 6.4,535.3 2.6,535.4 2.7,531.6 0.0,529.0 2.7,526.4 2.6,522.6 6.4,522.7 9.0,520.0 11.6,522.7 15.4,522.6 15.3,526.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,529.0 387.3,531.6 387.4,535.4 383.6,535.3 381.0,538.0 378.4,535.3 374.6,535.4 374.7,531.6 372.0,529.0 374.7,526.4 374.6,522.6 378.4,522.7 381.0,520.0 383.6,522.7 387.4,522.6 387.3,526.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,555.0 15.3,557.6 15.4,561.4 11.6,561.3 9.0,564.0 6.4,561.3 2.6,561.4 2.7,557.6 0.0,555.0 2.7,552.4 2.6,548.6 6.4,548.7 9.0,546.0 11.6,548.7 15.4,548.6 15.3,552.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,555.0 387.3,557.6 387.4,561.4 383.6,561.3 381.0,564.0 378.4,561.3 374.6,561.4 374.7,557.6 372.0,555.0 374.7,552.4 374.6,548.6 378.4,548.7 381.0,546.0 383.6,548.7 387.4,548.6 387.3,552.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,581.0 15.3,583.6 15.4,587.4 11.6,587.3 9.0,590.0 6.4,587.3 2.6,587.4 2.7,583.6 0.0,581.0 2.7,578.4 2.6,574.6 6.4,574.7 9.0,572.0 11.6,574.7 15.4,574.6 15.3,578.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,581.0 387.3,583.6 387.4,587.4 383.6,587.3 381.0,590.0 378.4,587.3 374.6,587.4 374.7,583.6 372.0,581.0 374.7,578.4 374.6,574.6 378.4,574.7 381.0,572.0 383.6,574.7 387.4,574.6 387.3,578.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,607.0 15.3,609.6 15.4,613.4 11.6,613.3 9.0,616.0 6.4,613.3 2.6,613.4 2.7,609.6 0.0,607.0 2.7,604.4 2.6,600.6 6.4,600.7 9.0,598.0 11.6,600.7 15.4,600.6 15.3,604.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,607.0 387.3,609.6 387.4,613.4 383.6,613.3 381.0,616.0 378.4,613.3 374.6,613.4 374.7,609.6 372.0,607.0 374.7,604.4 374.6,600.6 378.4,600.7 381.0,598.0 383.6,600.7 387.4,600.6 387.3,604.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,633.0 15.3,635.6 15.4,639.4 11.6,639.3 9.0,642.0 6.4,639.3 2.6,639.4 2.7,635.6 0.0,633.0 2.7,630.4 2.6,626.6 6.4,626.7 9.0,624.0 11.6,626.7 15.4,626.6 15.3,630.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,633.0 387.3,635.6 387.4,639.4 383.6,639.3 381.0,642.0 378.4,639.3 374.6,639.4 374.7,635.6 372.0,633.0 374.7,630.4 374.6,626.6 378.4,626.7 381.0,624.0 383.6,626.7 387.4,626.6 387.3,630.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,659.0 15.3,661.6 15.4,665.4 11.6,665.3 9.0,668.0 6.4,665.3 2.6,665.4 2.7,661.6 0.0,659.0 2.7,656.4 2.6,652.6 6.4,652.7 9.0,650.0 11.6,652.7 15.4,652.6 15.3,656.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,659.0 387.3,661.6 387.4,665.4 383.6,665.3 381.0,668.0 378.4,665.3 374.6,665.4 374.7,661.6 372.0,659.0 374.7,656.4 374.6,652.6 378.4,652.7 381.0,650.0 383.6,652.7 387.4,652.6 387.3,656.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"18.0,685.0 15.3,687.6 15.4,691.4 11.6,691.3 9.0,694.0 6.4,691.3 2.6,691.4 2.7,687.6 0.0,685.0 2.7,682.4 2.6,678.6 6.4,678.7 9.0,676.0 11.6,678.7 15.4,678.6 15.3,682.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/><polygon points=\"390.0,685.0 387.3,687.6 387.4,691.4 383.6,691.3 381.0,694.0 378.4,691.3 374.6,691.4 374.7,687.6 372.0,685.0 374.7,682.4 374.6,678.6 378.4,678.7 381.0,676.0 383.6,678.7 387.4,678.6 387.3,682.4\" fill=\"none\" stroke=\"#f6dc8a\" stroke-width=\"0.8\"/></g><rect x=\"17\" y=\"17\" width=\"356\" height=\"686\" rx=\"16\" fill=\"url(#cf-p)\" stroke=\"url(#cf-g)\" stroke-width=\"5\"/><rect x=\"17\" y=\"17\" width=\"356\" height=\"686\" rx=\"16\" fill=\"url(#cf-t)\" opacity=\".16\"/><rect x=\"26\" y=\"26\" width=\"338\" height=\"668\" rx=\"11\" fill=\"none\" stroke=\"#0f5a3c\" stroke-width=\"1.6\"/><rect x=\"30\" y=\"30\" width=\"330\" height=\"660\" rx=\"9\" fill=\"none\" stroke=\"url(#cf-g)\" stroke-width=\"1\"/><polygon points=\"48.0,26.0 41.4,32.4 41.6,41.6 32.4,41.4 26.0,48.0 19.6,41.4 10.4,41.6 10.6,32.4 4.0,26.0 10.6,19.6 10.4,10.4 19.6,10.6 26.0,4.0 32.4,10.6 41.6,10.4 41.4,19.6\" fill=\"#0f5a3c\" stroke=\"url(#cf-g)\" stroke-width=\"2.5\"/><polygon points=\"38.0,26.0 34.4,29.5 34.5,34.5 29.5,34.4 26.0,38.0 22.5,34.4 17.5,34.5 17.6,29.5 14.0,26.0 17.6,22.5 17.5,17.5 22.5,17.6 26.0,14.0 29.5,17.6 34.5,17.5 34.4,22.5\" fill=\"url(#cf-g)\" stroke=\"#fff3c4\" stroke-width=\"1\"/><circle cx=\"26\" cy=\"26\" r=\"3.5\" fill=\"#0f5a3c\"/><polygon points=\"48.0,694.0 41.4,700.4 41.6,709.6 32.4,709.4 26.0,716.0 19.6,709.4 10.4,709.6 10.6,700.4 4.0,694.0 10.6,687.6 10.4,678.4 19.6,678.6 26.0,672.0 32.4,678.6 41.6,678.4 41.4,687.6\" fill=\"#0f5a3c\" stroke=\"url(#cf-g)\" stroke-width=\"2.5\"/><polygon points=\"38.0,694.0 34.4,697.5 34.5,702.5 29.5,702.4 26.0,706.0 22.5,702.4 17.5,702.5 17.6,697.5 14.0,694.0 17.6,690.5 17.5,685.5 22.5,685.6 26.0,682.0 29.5,685.6 34.5,685.5 34.4,690.5\" fill=\"url(#cf-g)\" stroke=\"#fff3c4\" stroke-width=\"1\"/><circle cx=\"26\" cy=\"694\" r=\"3.5\" fill=\"#0f5a3c\"/><polygon points=\"386.0,26.0 379.4,32.4 379.6,41.6 370.4,41.4 364.0,48.0 357.6,41.4 348.4,41.6 348.6,32.4 342.0,26.0 348.6,19.6 348.4,10.4 357.6,10.6 364.0,4.0 370.4,10.6 379.6,10.4 379.4,19.6\" fill=\"#0f5a3c\" stroke=\"url(#cf-g)\" stroke-width=\"2.5\"/><polygon points=\"376.0,26.0 372.4,29.5 372.5,34.5 367.5,34.4 364.0,38.0 360.5,34.4 355.5,34.5 355.6,29.5 352.0,26.0 355.6,22.5 355.5,17.5 360.5,17.6 364.0,14.0 367.5,17.6 372.5,17.5 372.4,22.5\" fill=\"url(#cf-g)\" stroke=\"#fff3c4\" stroke-width=\"1\"/><circle cx=\"364\" cy=\"26\" r=\"3.5\" fill=\"#0f5a3c\"/><polygon points=\"386.0,694.0 379.4,700.4 379.6,709.6 370.4,709.4 364.0,716.0 357.6,709.4 348.4,709.6 348.6,700.4 342.0,694.0 348.6,687.6 348.4,678.4 357.6,678.6 364.0,672.0 370.4,678.6 379.6,678.4 379.4,687.6\" fill=\"#0f5a3c\" stroke=\"url(#cf-g)\" stroke-width=\"2.5\"/><polygon points=\"376.0,694.0 372.4,697.5 372.5,702.5 367.5,702.4 364.0,706.0 360.5,702.4 355.5,702.5 355.6,697.5 352.0,694.0 355.6,690.5 355.5,685.5 360.5,685.6 364.0,682.0 367.5,685.6 372.5,685.5 372.4,690.5\" fill=\"url(#cf-g)\" stroke=\"#fff3c4\" stroke-width=\"1\"/><circle cx=\"364\" cy=\"694\" r=\"3.5\" fill=\"#0f5a3c\"/></svg>", "cup": "<svg viewBox=\"0 0 160 126\" width=\"150\" height=\"118\"><defs><linearGradient id=\"cf-c\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#a8740c\"/><stop offset=\".3\" stop-color=\"#ffe58f\"/><stop offset=\".55\" stop-color=\"#e2ab22\"/><stop offset=\".8\" stop-color=\"#fff0b0\"/><stop offset=\"1\" stop-color=\"#b17d10\"/></linearGradient></defs><ellipse cx=\"56.8\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(82 56.8 111.9)\"/><ellipse cx=\"38.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(102 38.5 101.6)\"/><ellipse cx=\"25.3\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(122 25.3 86.3)\"/><ellipse cx=\"18.6\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(142 18.6 67.8)\"/><ellipse cx=\"19.4\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(162 19.4 48.4)\"/><ellipse cx=\"27.4\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(182 27.4 30.3)\"/><ellipse cx=\"41.8\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(202 41.8 15.9)\"/><ellipse cx=\"103.2\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-82 103.2 111.9)\"/><ellipse cx=\"121.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-102 121.5 101.6)\"/><ellipse cx=\"134.7\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-122 134.7 86.3)\"/><ellipse cx=\"141.4\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-142 141.4 67.8)\"/><ellipse cx=\"140.6\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-162 140.6 48.4)\"/><ellipse cx=\"132.6\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-182 132.6 30.3)\"/><ellipse cx=\"118.2\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-202 118.2 15.9)\"/><path d=\"M54 24H40c0 22 8 32 22 34M106 24h14c0 22-8 32-22 34\" fill=\"none\" stroke=\"url(#cf-c)\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M50 14h60c0 36-9 58-30 60-21-2-30-24-30-60z\" fill=\"url(#cf-c)\" stroke=\"#8a6212\" stroke-width=\"1.5\"/><rect x=\"46\" y=\"9\" width=\"68\" height=\"9\" rx=\"4\" fill=\"url(#cf-c)\" stroke=\"#8a6212\" stroke-width=\"1.2\"/><path d=\"M74 73h12l3 17H71z\" fill=\"url(#cf-c)\"/><path d=\"M60 90h40l5 13H55z\" fill=\"url(#cf-c)\" stroke=\"#8a6212\"/><rect x=\"49\" y=\"102\" width=\"62\" height=\"12\" rx=\"3\" fill=\"#0f5a3c\" stroke=\"url(#cf-c)\" stroke-width=\"2\"/><polygon points=\"95.0,40.0 86.2,42.6 90.6,50.6 82.6,46.2 80.0,55.0 77.4,46.2 69.4,50.6 73.8,42.6 65.0,40.0 73.8,37.4 69.4,29.4 77.4,33.8 80.0,25.0 82.6,33.8 90.6,29.4 86.2,37.4\" fill=\"#fff\" stroke=\"#8a6212\" stroke-width=\"1\"/></svg>", "gem": "<svg viewBox=\"0 0 160 126\" width=\"140\" height=\"110\"><ellipse cx=\"56.8\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(82 56.8 111.9)\"/><ellipse cx=\"38.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(102 38.5 101.6)\"/><ellipse cx=\"25.3\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(122 25.3 86.3)\"/><ellipse cx=\"18.6\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(142 18.6 67.8)\"/><ellipse cx=\"19.4\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(162 19.4 48.4)\"/><ellipse cx=\"27.4\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(182 27.4 30.3)\"/><ellipse cx=\"41.8\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(202 41.8 15.9)\"/><ellipse cx=\"103.2\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-82 103.2 111.9)\"/><ellipse cx=\"121.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-102 121.5 101.6)\"/><ellipse cx=\"134.7\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-122 134.7 86.3)\"/><ellipse cx=\"141.4\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-142 141.4 67.8)\"/><ellipse cx=\"140.6\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-162 140.6 48.4)\"/><ellipse cx=\"132.6\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-182 132.6 30.3)\"/><ellipse cx=\"118.2\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-202 118.2 15.9)\"/><defs><linearGradient id=\"cf-gm\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e8fbff\"/><stop offset=\".5\" stop-color=\"#5cc8ee\"/><stop offset=\"1\" stop-color=\"#1b74b5\"/></linearGradient></defs><path d=\"M56 24h48l20 26-44 58-44-58z\" fill=\"url(#cf-gm)\" stroke=\"#12608f\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M36 50h88M56 24l8 26 16-26 16 26 8-26M64 50l16 58 16-58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linejoin=\"round\" opacity=\".9\"/><polygon points=\"121.0,26.0 114.5,27.0 118.4,32.4 113.0,28.5 112.0,35.0 111.0,28.5 105.6,32.4 109.5,27.0 103.0,26.0 109.5,25.0 105.6,19.6 111.0,23.5 112.0,17.0 113.0,23.5 118.4,19.6 114.5,25.0\" fill=\"#fff\" stroke=\"#1b74b5\" stroke-width=\"1\"/><polygon points=\"46.0,86.0 41.7,86.7 44.2,90.2 40.7,87.7 40.0,92.0 39.3,87.7 35.8,90.2 38.3,86.7 34.0,86.0 38.3,85.3 35.8,81.8 39.3,84.3 40.0,80.0 40.7,84.3 44.2,81.8 41.7,85.3\" fill=\"#fff\" stroke=\"#1b74b5\" stroke-width=\"1\"/></svg>", "gold": "<svg viewBox=\"0 0 160 126\" width=\"140\" height=\"110\"><ellipse cx=\"56.8\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(82 56.8 111.9)\"/><ellipse cx=\"38.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(102 38.5 101.6)\"/><ellipse cx=\"25.3\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(122 25.3 86.3)\"/><ellipse cx=\"18.6\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(142 18.6 67.8)\"/><ellipse cx=\"19.4\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(162 19.4 48.4)\"/><ellipse cx=\"27.4\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(182 27.4 30.3)\"/><ellipse cx=\"41.8\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(202 41.8 15.9)\"/><ellipse cx=\"103.2\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-82 103.2 111.9)\"/><ellipse cx=\"121.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-102 121.5 101.6)\"/><ellipse cx=\"134.7\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-122 134.7 86.3)\"/><ellipse cx=\"141.4\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-142 141.4 67.8)\"/><ellipse cx=\"140.6\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-162 140.6 48.4)\"/><ellipse cx=\"132.6\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-182 132.6 30.3)\"/><ellipse cx=\"118.2\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-202 118.2 15.9)\"/><defs><linearGradient id=\"cf-m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0a8\"/><stop offset=\".5\" stop-color=\"#e6ae1f\"/><stop offset=\"1\" stop-color=\"#9a6c08\"/></linearGradient></defs><path d=\"M52 4h22l18 40H70z\" fill=\"#0f5a3c\"/><path d=\"M108 4H86L68 44h22z\" fill=\"#17845a\"/><circle cx=\"80\" cy=\"74\" r=\"38\" fill=\"url(#cf-m)\" stroke=\"#9a6c08\" stroke-width=\"3\"/><circle cx=\"80\" cy=\"74\" r=\"29\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".85\"/><polygon points=\"101.0,74.0 89.7,78.0 94.8,88.8 84.0,83.7 80.0,95.0 76.0,83.7 65.2,88.8 70.3,78.0 59.0,74.0 70.3,70.0 65.2,59.2 76.0,64.3 80.0,53.0 84.0,64.3 94.8,59.2 89.7,70.0\" fill=\"#fff\" stroke=\"#9a6c08\" stroke-width=\"1.5\"/></svg>", "silver": "<svg viewBox=\"0 0 160 126\" width=\"140\" height=\"110\"><ellipse cx=\"56.8\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(82 56.8 111.9)\"/><ellipse cx=\"38.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(102 38.5 101.6)\"/><ellipse cx=\"25.3\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(122 25.3 86.3)\"/><ellipse cx=\"18.6\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(142 18.6 67.8)\"/><ellipse cx=\"19.4\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(162 19.4 48.4)\"/><ellipse cx=\"27.4\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(182 27.4 30.3)\"/><ellipse cx=\"41.8\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(202 41.8 15.9)\"/><ellipse cx=\"103.2\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-82 103.2 111.9)\"/><ellipse cx=\"121.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-102 121.5 101.6)\"/><ellipse cx=\"134.7\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-122 134.7 86.3)\"/><ellipse cx=\"141.4\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-142 141.4 67.8)\"/><ellipse cx=\"140.6\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-162 140.6 48.4)\"/><ellipse cx=\"132.6\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-182 132.6 30.3)\"/><ellipse cx=\"118.2\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-202 118.2 15.9)\"/><defs><linearGradient id=\"cf-m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".5\" stop-color=\"#c4ccd4\"/><stop offset=\"1\" stop-color=\"#6f7a86\"/></linearGradient></defs><path d=\"M52 4h22l18 40H70z\" fill=\"#0f5a3c\"/><path d=\"M108 4H86L68 44h22z\" fill=\"#17845a\"/><circle cx=\"80\" cy=\"74\" r=\"38\" fill=\"url(#cf-m)\" stroke=\"#6f7a86\" stroke-width=\"3\"/><circle cx=\"80\" cy=\"74\" r=\"29\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".85\"/><polygon points=\"101.0,74.0 89.7,78.0 94.8,88.8 84.0,83.7 80.0,95.0 76.0,83.7 65.2,88.8 70.3,78.0 59.0,74.0 70.3,70.0 65.2,59.2 76.0,64.3 80.0,53.0 84.0,64.3 94.8,59.2 89.7,70.0\" fill=\"#fff\" stroke=\"#6f7a86\" stroke-width=\"1.5\"/></svg>", "bronze": "<svg viewBox=\"0 0 160 126\" width=\"140\" height=\"110\"><ellipse cx=\"56.8\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(82 56.8 111.9)\"/><ellipse cx=\"38.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(102 38.5 101.6)\"/><ellipse cx=\"25.3\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(122 25.3 86.3)\"/><ellipse cx=\"18.6\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(142 18.6 67.8)\"/><ellipse cx=\"19.4\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(162 19.4 48.4)\"/><ellipse cx=\"27.4\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(182 27.4 30.3)\"/><ellipse cx=\"41.8\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(202 41.8 15.9)\"/><ellipse cx=\"103.2\" cy=\"111.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-82 103.2 111.9)\"/><ellipse cx=\"121.5\" cy=\"101.6\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-102 121.5 101.6)\"/><ellipse cx=\"134.7\" cy=\"86.3\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-122 134.7 86.3)\"/><ellipse cx=\"141.4\" cy=\"67.8\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-142 141.4 67.8)\"/><ellipse cx=\"140.6\" cy=\"48.4\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-162 140.6 48.4)\"/><ellipse cx=\"132.6\" cy=\"30.3\" rx=\"11\" ry=\"4.6\" fill=\"#2e8b57\" transform=\"rotate(-182 132.6 30.3)\"/><ellipse cx=\"118.2\" cy=\"15.9\" rx=\"11\" ry=\"4.6\" fill=\"#1f7a4a\" transform=\"rotate(-202 118.2 15.9)\"/><defs><linearGradient id=\"cf-m\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f6cfa6\"/><stop offset=\".5\" stop-color=\"#cd7f32\"/><stop offset=\"1\" stop-color=\"#7a4416\"/></linearGradient></defs><path d=\"M52 4h22l18 40H70z\" fill=\"#0f5a3c\"/><path d=\"M108 4H86L68 44h22z\" fill=\"#17845a\"/><circle cx=\"80\" cy=\"74\" r=\"38\" fill=\"url(#cf-m)\" stroke=\"#7a4416\" stroke-width=\"3\"/><circle cx=\"80\" cy=\"74\" r=\"29\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".85\"/><polygon points=\"101.0,74.0 89.7,78.0 94.8,88.8 84.0,83.7 80.0,95.0 76.0,83.7 65.2,88.8 70.3,78.0 59.0,74.0 70.3,70.0 65.2,59.2 76.0,64.3 80.0,53.0 84.0,64.3 94.8,59.2 89.7,70.0\" fill=\"#fff\" stroke=\"#7a4416\" stroke-width=\"1.5\"/></svg>"};
 /* ===== work 31: order of questions, saving, settings, timer, celebration, certificate, updates ===== */
-const UPDATE=31;
+const UPDATE=34;
 const STORE="nafes-v1";
 const settings={font:0,cfont:0,size:1,name:"",school:"",gifts:["","","","",""],girl:false,styles:[0,0,0,0,0,0],pay:[0,0,0,0,0,0],hideGift:false,cls:""};
 const freshTest=()=>({g:{},seen:{},mix:{},done:false,date:0,read:{},ups:{},redo:{},note:null});
@@ -2412,18 +2438,56 @@ function pastList(){
 function pastCert(e){
   pastPage="cert";
   const box=$("past");
-  box.innerHTML=`<div class="certbox"><div id="pframe"><div id="sheetP" class="sheet"></div></div></div><button type="button" id="pstBack">➡ رجوع</button>`;
+  box.innerHTML=`<div class="certbox"><div id="pframe"><div id="sheetP" class="sheet"></div></div></div><button type="button" id="pexp">📤 تصدير</button><button type="button" id="pstBack">➡ رجوع</button>`;
   $("pstBack").onclick=()=>history.back();
+  $("pexp").onclick=()=>exportPast(e);
   const draw=()=>{
     const S=$("sheetP");if(!S)return;
     const now={...settings};
     Object.assign(settings,e.set);
     try{
       paintCert(S,"cfp",e.by,e.pct,GRADES[e.i],e.speed,e.first,!!e.set.hideGift,{full:e.full,date:e.date});
-      sizeCert(S,$("pframe"),Math.min((innerWidth-16)/390,(innerHeight-74)/720));oneLine(S);
+      sizeCert(S,$("pframe"),Math.min((innerWidth-16)/390,(innerHeight-132)/720));oneLine(S);
     }finally{Object.assign(settings,now)}
   };
   draw();if(document.fonts)document.fonts.ready.then(draw);
+}
+function exportPast(e){
+  const pages=pastPages(e);pages.catch(()=>{});
+  const send=make=>async()=>{
+    let files;
+    try{files=await make(await pages)}catch(x){toast("تعذر تجهيز الصفحات");return}
+    shareFiles(files);
+  };
+  openIO("📤 تصدير","الشهادة ثم الأسئلة الخاطئة",[
+    ["📄 ملف PDF",send(pdfFiles),true],
+    ["🖼️ صور PNG",send(pngFiles),true],
+    ["✖ إلغاء",()=>history.back()]]);
+}
+/* the saved test takes the place of the present one only while its pages are written, with no pause in between */
+async function pastPages(e){
+  if(document.fonts)await Promise.all(FACES.map(f=>document.fonts.load(`20px ${f[0]}`,"اختبار").catch(()=>{})));
+  const hold=document.createElement("div"),S=document.createElement("div");
+  hold.style.cssText="position:fixed;left:-9999px;top:0;width:390px;height:720px";
+  S.className="sheet";hold.appendChild(S);document.body.appendChild(hold);
+  const now={...settings},keep=saved.slice(),at=qi;
+  let cert,rest,face,face0;
+  try{
+    Object.assign(settings,e.set);
+    paintCert(S,"cfx",e.by,e.pct,GRADES[e.i],e.speed,e.first,!!e.set.hideGift,{full:e.full,date:e.date});oneLine(S);
+    arAll(S);cert=new XMLSerializer().serializeToString(S);
+    qi=-1;saved.length=0;
+    e.q.forEach((t,i)=>{if(t&&QUESTIONS[i]&&t.sig===sig(QUESTIONS[i]))saved[i]={finished:true,results:t.r,hist:t.h}});
+    face0=(FONTS[settings.cfont]||FONTS[0])[1];face=(FONTS[settings.font]||FONTS[0])[1];
+    rest=reportPages();
+  }finally{
+    qi=at;saved.length=0;keep.forEach((t,i)=>{saved[i]=t});
+    Object.assign(settings,now);hold.remove();
+  }
+  const list=[await picture(cert,".sheet",GRADES[e.i][3],["cTitle","cBody","cName",face0])];
+  for(const xml of rest)list.push(await picture(xml,".rep","#fff",[face]));
+  list.percent=e.pct;
+  return list;
 }
 function pastWrong(e){
   pastPage="wrong";
@@ -2454,7 +2518,7 @@ function pastWrong(e){
   arAll(box);
   $("pstBack").onclick=()=>history.back();
 }
-function pastBack(){if(pastPage==="list"){$("past").style.display="none";showCert()}else pastList()}
+function pastBack(){if(pastPage==="list"){$("past").style.display="none";if(test.done&&$("settings").style.display!=="flex")showCert()}else pastList()}
 $("cpast").onclick=openPast;
 
 /* ---- the six pages shown small in the settings; their marks are only examples ---- */
@@ -2532,7 +2596,7 @@ $("zhome").onclick=()=>{goingHome=true;history.back()};
 addEventListener("resize",()=>{drawMini();fitZoom()});
 function fitCert(){
   if($("cert").style.display!=="flex")return;
-  sizeCert($("sheetC"),$("frame"),Math.min((innerWidth-8)/390,(innerHeight-(REVIEW?60:108))/720));
+  sizeCert($("sheetC"),$("frame"),Math.min((innerWidth-8)/390,(innerHeight-(REVIEW?60:132))/720));
   oneLine($("sheetC"));
   drawEye();
 }
@@ -2659,20 +2723,24 @@ function myResult(){
 }
 const myEntry=()=>{const end="-"+test.date;return outbox().find(x=>x.r.id.endsWith(end))};
 function drawSend(){
-  const b=$("csend");
-  b.style.display=REVIEW?"none":"";
-  if(REVIEW||!test.done)return;
-  const x=myEntry(),same=x&&whole()&&JSON.stringify(x.r)===JSON.stringify(myResult());
+  $("csend").style.display=$("ssend").style.display=$("sagain").style.display=REVIEW?"none":"";
+  if(REVIEW)return;
+  const x=test.done&&myEntry(),same=x&&whole()&&JSON.stringify(x.r)===JSON.stringify(myResult());
   const state=!x?"idle":!x.sent?(sending?"going":"wait"):same?"sent":"idle";
-  b.className=state==="sent"?"csDone":state==="idle"?"":"csWait";
-  b.disabled=state==="sent"||state==="going";
-  b.textContent={idle:"📤 أرسل إلى المعلم",going:"⏳ جارٍ الإرسال…",sent:"✔ وصلت إلى المعلم",wait:navigator.onLine?"⏳ لم تصل بعد، سيعاد الإرسال":"⏳ بانتظار الإنترنت"}[state];
+  const text={idle:"أرسل إلى المعلم",going:"جارٍ الإرسال…",sent:"وصلت ✔<br>أرسل مرة أخرى",wait:navigator.onLine?"لم تصل بعد، سيعاد الإرسال":"بانتظار الإنترنت"}[state];
+  ["csend","ssend"].forEach(id=>{
+    const b=$(id);
+    b.classList.toggle("csDone",state==="sent");b.classList.toggle("csWait",state==="going"||state==="wait");
+    b.disabled=state==="going";
+    b.querySelector("i").textContent={idle:"📨",going:"⏳",sent:"📨",wait:"⏳"}[state];
+    b.querySelector("span").innerHTML=text;
+  });
 }
 /* a waiting result follows a correction of the name or the class; nothing is sent unless the button was pressed */
 function record(){
   if(!test.done||REVIEW||!whole())return;
   const x=myEntry();
-  if(x&&!x.sent){const r=myResult();keepOut(outbox().map(y=>y.r.id===r.id?{r,sent:false}:y))}
+  if(x&&!x.sent&&!x.was){const r=myResult();keepOut(outbox().map(y=>y.r.id===r.id?{r,sent:false}:y))}
 }
 async function flush(){
   if(sending)return;
@@ -2696,7 +2764,8 @@ async function flush(){
 }
 function sendNow(){
   const r=myResult();
-  keepOut(outbox().filter(x=>x.r.id!==r.id).concat({r,sent:false}));
+  const was=outbox().some(x=>x.r.id===r.id&&(x.sent||x.was));
+  keepOut(outbox().filter(x=>x.r.id!==r.id).concat({r,sent:false,was}));
   flush();
 }
 $("csend").onclick=()=>{
@@ -2707,7 +2776,7 @@ $("csend").onclick=()=>{
 };
 /* after the result has arrived, the name, the class and boy or girl stay as they were sent */
 function lockWho(){
-  const x=test.done&&!REVIEW&&myEntry(),shut=!!(x&&x.sent);
+  const x=test.done&&!REVIEW&&myEntry(),shut=!!(x&&(x.sent||x.was));
   document.querySelectorAll('#cls,#who,#settings input[data-k="name"]').forEach(e=>{e.disabled=shut;e.classList.toggle("locked",shut)});
 }
 addEventListener("online",flush);
@@ -2728,7 +2797,7 @@ function lowerButtons(){
   $("setBack").textContent=used&&!test.done?"➡ رجوع وإكمال الاختبار":"➡ رجوع";
   $("begin").style.display="none";
   $("wipe").style.display=used?"":"none";
-  $("export").style.display=test.done&&!REVIEW?"none":"";
+  drawSend();
 }
 $("gear").onclick=openSettings;$("cset").onclick=openSettings;
 $("setBack").onclick=()=>history.back();
@@ -2959,7 +3028,9 @@ async function pdfFiles(pages){
   return [new File(parts,`nafes-natija-${pages.percent}.pdf`,{type:"application/pdf"})];
 }
 
+const FIRST="أكمل الاختبار أولًا";
 function doExport(){
+  if(!test.done){toast(FIRST);return}
   if(!whole()){if(!shown("settings"))openSettings();askWhole();return}
   record();
   /* the pages are prepared while the choice is being made, so the share page opens at once */
@@ -2977,6 +3048,11 @@ function doExport(){
     ["✖ إلغاء",()=>history.back()]]);
 }
 $("export").onclick=doExport;$("cexport").onclick=doExport;
+/* the same four buttons in the settings; before the end of the test they only say so */
+const leaveSettings=run=>{history.back();setTimeout(run,250)};
+$("ssend").onclick=()=>{if(!test.done){toast(FIRST);return}leaveSettings(()=>$("csend").click())};
+$("sagain").onclick=()=>{if(!test.done){toast(FIRST);return}leaveSettings(()=>askCode(retake))};
+$("spast").onclick=()=>{if(!test.done&&!pastData().list.length){toast("لا توجد اختبارات منتهية بعد");return}openPast()};
 
 /* ---- no selecting or copying of the page ---- */
 ["contextmenu","selectstart","copy","cut","dragstart"].forEach(type=>document.addEventListener(type,e=>{
@@ -3140,7 +3216,8 @@ function drawTeach(){
   const classes=[...new Set([1,2,3,4,5,6,...(tRows||[]).map(r=>r.cls)])].sort((a,b)=>a-b);
   if(!tClass&&tRows)tClass=classes.find(c=>ofClass(c).some(r=>!seen.has(r.id)))||classes.find(c=>ofClass(c).length)||1;
   const cur=tClass||1,rows=ofClass(cur),pass=rows.filter(passed),picked=pass.filter(r=>tSel.has(r.id)).length;
-  const tabs=classes.map(c=>{const all=ofClass(c).length,fresh=ofClass(c).filter(r=>!seen.has(r.id)).length;return `<button type="button" data-c="${c}" class="${c===cur?"sel":all?"has":""}">${c}${all?`<span>${many(all)}</span>`:""}${fresh?`<u>${fresh}</u>`:""}</button>`}).join("");
+  const pupils=n=>!n?"—":n===2?"طالبان":n%100>=3&&n%100<=10?"طلاب":n%100>=11?"طالبًا":"طالب";
+  const tabs=classes.map(c=>{const all=ofClass(c).length,fresh=ofClass(c).filter(r=>!seen.has(r.id)).length;return `<button type="button" data-c="${c}" class="${c===cur?"sel":all?"has":""}"><b>${c}</b><span><strong>${all}</strong><small>${pupils(all)}</small></span>${fresh?`<u>${fresh}</u>`:""}</button>`}).join("");
   const unread=rows.filter(r=>!seen.has(r.id));
   const list=rows.map((r,k)=>({r,no:k+1})).reverse().sort((a,b)=>seen.has(a.r.id)-seen.has(b.r.id)).map(({r,no})=>{
     const ok=passed(r),fresh=!seen.has(r.id),on=ok&&tSel.has(r.id);
@@ -3407,6 +3484,25 @@ if(!test.done&&!allClosed()&&!REVIEW&&(finished||closed(gk())))moveOn(1200);
 record();
 flush();
 arAll(document.body);
+/* the page is never taller than what the phone really shows; measured again after opening and refreshing */
+let roomWas=0;
+function room(){
+  const a=document.activeElement;
+  if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return; /* the keyboard must not squeeze the page */
+  const v=window.visualViewport;
+  const h=Math.floor(Math.min(innerHeight,document.documentElement.clientHeight||innerHeight,v?v.height*v.scale:innerHeight));
+  if(scrollY)scrollTo(0,0);
+  if(h<300||h===roomWas)return;
+  roomWas=h;document.documentElement.style.setProperty("--room",h+"px");fit();
+}
+const roomSoon=()=>[0,150,500,1200,2500].forEach(t=>setTimeout(room,t));
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+["load","pageshow","resize","orientationchange","focusout"].forEach(n=>addEventListener(n,roomSoon));
+if(window.visualViewport)visualViewport.addEventListener("resize",room);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)roomSoon()});
+addEventListener("touchend",()=>setTimeout(room,100),{passive:true});
+room();roomSoon();
+document.documentElement.classList.add("ready");
 tick();
 try{const m=sessionStorage.getItem("nafes-said");if(m){sessionStorage.removeItem("nafes-said");toast(m)}}catch(e){}
 checkUpdate();
